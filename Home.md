@@ -9,7 +9,7 @@ Instalar Visual Studio y descargar los siguientes paquetes:
   * Reactjs code snippets
 
 ## NodeJs:
-Ir a la siguiente página `https://nodejs.org/es/download/` y descargar la versión LTS
+Ir a la siguiente página [NodeJS](https://nodejs.org/es/download/) y descargar la versión LTS
 
 ## Yarn:
 Yarn es una alternativa a npm utilizado para Angular.
