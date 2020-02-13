@@ -1,1 +1,1 @@
-*[1-Home](https://github.com/Edu-Estudios/React-Native-Udemy/wiki)
+* [1.Instalaciones e inicio del proyecto](https://github.com/Edu-Estudios/React-Native-Udemy/wiki)
