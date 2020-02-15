@@ -1,5 +1,9 @@
+# Componentes
+
+## Descripción
 React-Native es un framework de JavaScript orientado a Componentes. Estos componentes son, básicamente, elementos que tiene la aplicación, como puede ser un menú, un formulario, un listado, etc.
 
+## Creación de un componente básico
 Al crear un componente hay una importación que es obligatoria de hacer y otra que será obligatoria en el 99% de los casos:
 
  `import React from 'react`
@@ -34,4 +38,28 @@ export default function App() {
     </View>
   );
 }
+```
+
+## Uso de datos dinámicos
+Los componentes que se crean pueden recibir parámetros de entrada que se envían desde el componente donde se llama. Por ejemplo en el componente Loading. Para habilitar este componente para que reciba parámetros hay que utilizar la palabra reservada "props" al hacer el Export:
+
+```javascript
+export default function Loading(props) {
+    // Aquí se irá escribiendo la lógica que debe realizar el componente
+    console.log(props);
+
+    return (
+        // Aquí dentro irá todo el código de los elementos que deben aparecer en pantalla
+        <View>
+            <Text>Cargando...</Text>
+        </View>
+    )
+}
+```
+
+Y ahora en la llamada al componente Loading se puede escribir aquel dato que se desea mandar:
+
+```javascript
+{/* Como el componente Loading permite la entrada de parámetros, desde aquí podemos enviarle cualquier cosa */}
+      <Loading texto="Restaurantes"/>
 ```
