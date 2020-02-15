@@ -9,7 +9,9 @@ Al crear un componente hay una importación que es obligatoria de hacer y otra q
 Los componentes se crean en un archivo único para dicho componente, pero para que aparezcan en la pantalla tienen que llamarse desde el archivo App.js . Para que esto sea posible hay que exportar el componente:
 
   `export default function Loading() {
+
       return (
+
           <View>
               <Text>Loading</Text>
           </View>
