@@ -106,3 +106,23 @@ A continuación se ve un ejemplo de un botón que cambia el valor del Estado y p
       <Button title="Actualizar Estado" onPress={() => setIsLoading(!isLoading)}/>
 ```
 
+## Efectos (useEffect)
+useEffect contiene un trozo de código que se va a ejecutar cuando el componente se crea, es decir, cada vez que consigamos que aparezca en la pantalla, y también, si se desea, cuando se actualiza un estado/variable
+
+Lo primero de todo es importarlo
+
+`import {useEffect} from 'react';`
+
+Y para crear el useEffect se escribe el siguiente código, por ejemplo. En este ejemplo se indica que se va a actualizar cuando isLoading se actualice también:
+
+```javascript
+  useEffect(() => {
+    /* Este será el trozo de código que se ejecutará cada vez que se crea el componente y cada vez que cambia el valor de isLoading */
+    console.log("Se ha ejecuta el useEffect. El valor de isLoading es ", isLoading)
+  }, [isLoading])
+```
+
+
+
+
+Enlace a documentación extra: [ReactJs](https://es.reactjs.org/docs/hooks-state.html)
