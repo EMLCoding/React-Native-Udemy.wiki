@@ -11,6 +11,14 @@ Al crear un componente hay una importación que es obligatoria de hacer y otra q
 Los componentes se crean en un archivo único para dicho componente, pero para que aparezcan en la pantalla tienen que llamarse desde el archivo App.js . Para que esto sea posible hay que exportar el componente:
 
 ```javascript
+  // Componente básico de prueba
+  import React from 'react'; // Importacion obligatoria
+
+  import {
+      View, 
+      Text
+  } from 'react-native'; // Importaciones de los elementos de React Native
+
    export default function Loading() {
       return (
           <View>
