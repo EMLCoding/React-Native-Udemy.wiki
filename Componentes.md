@@ -1,5 +1,3 @@
-# Componentes
-
 ## Descripción
 React-Native es un framework de JavaScript orientado a Componentes. Estos componentes son, básicamente, elementos que tiene la aplicación, como puede ser un menú, un formulario, un listado, etc.
 
@@ -40,7 +38,7 @@ export default function App() {
 }
 ```
 
-## Uso de datos dinámicos
+## Uso de datos dinámicos (PROPS)
 Los componentes que se crean pueden recibir parámetros de entrada que se envían desde el componente donde se llama. Por ejemplo en el componente Loading. Para habilitar este componente para que reciba parámetros hay que utilizar la palabra reservada "props" al hacer el Export:
 
 ```javascript
@@ -70,7 +68,7 @@ Por último, para que se puede renderizar el dato que se envía a través de "pr
 export default function Loading(props) {
 
     // A continuación se va a hacer "destructuring" que consiste en sacar los valores de un variable sin tener que   crear nuevas variables donde almacenar el dato
-    const { texto } = props // Entre llaves hay que indicar el elemento que se quiere coger de props
+    const { texto } = props // Entre llaves hay que indicar los elementos que se quieren coger de props
 
     return (
         <View>
@@ -80,3 +78,31 @@ export default function Loading(props) {
     )
 }
 ```
+
+## Estados (useState)
+Con los Estados se puede tener un valor que se guarda en el componente el cual irá cambiando en función de las condiciones que indiquemos. La principal utilidad de los Estados es que si la variable del Estado sufre algún cambio SOLO se va a actualizar el componente anclado al estado y no toda la App.
+
+Para utilizar esta funcionalidad lo primero que hay que hacer es importar el useState:
+
+`import {useState} from 'react';`
+
+Para la creación de un Estado:
+
+```javascript
+  /* Creación de un Estado  => const [variable, función que modifica la variable] = useState(valor por defecto de la variable) */
+  const [isLoading, setIsLoading] = useState(true);
+```
+
+Cuando se quiera cambiar el valor de la variable del Estado solo hay que llamar a su método e indicar el nuevo valor que va a tomar.
+
+A continuación se ve un ejemplo de un botón que cambia el valor del Estado y permite renderizar o no el elemento Loading:
+
+```javascript
+{/* Para tener una condición IF que permita indicar si algo debe ser renderizado o no... */}
+      {isLoading === true && (
+        <Loading texto="cuando isLoading = true"/>
+      )}
+      {/* Elemento de botón. title = label del boton; onPress = acción al pulsar el botón */}
+      <Button title="Actualizar Estado" onPress={() => setIsLoading(!isLoading)}/>
+```
+
