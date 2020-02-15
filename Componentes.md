@@ -11,10 +11,27 @@ Los componentes se crean en un archivo único para dicho componente, pero para q
 ```javascript
    export default function Loading() {
       return (
-
           <View>
               <Text>Loading</Text>
           </View>
       )
   }
+```
+
+Para poder utilizar el componente creado y que sea visible en la App hay que importarlo en el archivo App.js
+
+`import Loading from './Loading;`
+
+Y después añadirlo dentro del return() de App.js
+
+```javascript
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text>Open up App.js to start working on your app!</Text>
+      {/* Y aquí dentro se utiliza el componente */}
+      <Loading />
+    </View>
+  );
+}
 ```
