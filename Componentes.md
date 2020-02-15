@@ -61,5 +61,22 @@ Y ahora en la llamada al componente Loading se puede escribir aquel dato que se 
 
 ```javascript
 {/* Como el componente Loading permite la entrada de parámetros, desde aquí podemos enviarle cualquier cosa */}
-      <Loading texto="Restaurantes"/>
+<Loading texto="Restaurantes"/>
+```
+
+Por último, para que se puede renderizar el dato que se envía a través de "props" y se vea por pantalla hay que hacer la destructuración del dato:
+
+```javascript
+export default function Loading(props) {
+
+    // A continuación se va a hacer "destructuring" que consiste en sacar los valores de un variable sin tener que   crear nuevas variables donde almacenar el dato
+    const { texto } = props // Entre llaves hay que indicar el elemento que se quiere coger de props
+
+    return (
+        <View>
+            {/* Entre llaves indicamos la propiedad de props que queremos utilizar */}
+            <Text>Cargando {texto}...</Text>
+        </View>
+    )
+}
 ```
