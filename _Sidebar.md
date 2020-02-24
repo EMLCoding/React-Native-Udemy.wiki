@@ -3,3 +3,4 @@
 * [3.Librerías de componentes](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Librer%C3%ADas-de-componentes)
 * [4.React Navigation](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/React-Navigation)
 * [5.Firebase](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Firebase)
+* [6.Loading](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Componente-de-Loading)
