@@ -98,3 +98,84 @@ const NavigationStacks = createBottomTabNavigator(
 // Por último hay que exportarlo de esta forma para poder llamarlo en el App.js
 export default createAppContainer(NavigationStacks);
 ```
+
+## Navegación desde un componente a otro
+En la aplicación se ha utilizado una pantalla de "usuario invitado" para aquel que no ha iniciado sesión. Dentro de esta pantalla existe un botón que te llevará al Login. Para conseguir hacer esta navegación a otro componente/pantalla sin llegar a salir de la pantalla en la que estamos hay que utilizar "withNavigation" de "react-navigation".
+
+Lo primero de todo será crear el nuevo componente, en este caso el del Login (screens/Account/Login.js).
+
+Lo siguiente es crear la nueva ruta. Como esta es una ruta dentro de la sección (del navbar) "Account" se crea en el componente "AccountStacks.js".
+```javascript
+import LoginScreen from '../screens/Account/Login';
+
+const AccountScreeStacks = createStackNavigator({
+    MyAccount: {
+        screen: MyAccountScreen,
+        navigationOptions: () => ({
+            title: "Mi cuenta"
+        })
+    },
+    // Se crea esta ruta para poder viajar a ella desde la sección de Account
+    Login:{
+        screen: LoginScreen,
+        navigationOptions: () => ({
+            title: "Login"
+        })
+    }
+})
+```
+
+Lo siguiente es configurar el componente que queremos que nos redireccione a este nuevo componente/pantalla. En este caso es "UserGuest.js". Dentro de esta última parte hay que seguir los siguientes pasos:
+
+1. Importar "withNavigation":
+```javascript
+// Esto nos permite redireccionar a otro componente/pantalla dentro de este mismo Stack de rutas (AccountStacks.js)
+import {withNavigation} from 'react-navigation';
+```
+2. Cambiar el "export default". Antes era así:
+```javascript
+export default function UserGuest() {
+    return (
+        <ScrollView style={styles.viewBody} centerContent={true}>
+            <Image source={require("../../../assets/img/user-guest.jpg")} style={styles.image} resizeMode="contain"/>
+            <Text style={styles.title}>Consulta tu perfil de 5 Tenedores</Text>
+            <Text style={styles.description}>
+                ¿Cómo describirías tu mejor restaurante? Busca y visualiza los mejores restaurantes de una forma sencilla, vota cual te ha gustado más y 
+                comenta cómo ha sido tu experiencia?
+            </Text>
+            <View style={styles.viewBtn}>
+                <Button buttonStyle={styles.btnStyle} containerStyle={styles.btnContainer} title="Ver tu perfil" onPress={() => console.log('Hola mundo')}/>
+            </View>es
+        </ScrollView>
+    )
+}
+```
+Y ahora pasará a ser así:
+```javascript
+// Para que funcione el withNavigation es necesario quitar el antiguo "export default" y añadirle los "props". Estos "props" vienen automáticamente gracias al withNavigation
+function UserGuest(props) {
+    // Esta es la propiedad que se necesita para redireccionar
+    const {navigation} = props;
+    return (
+        <ScrollView style={styles.viewBody} centerContent={true}>
+            <Image source={require("../../../assets/img/user-guest.jpg")} style={styles.image} resizeMode="contain"/>
+            <Text style={styles.title}>Consulta tu perfil de 5 Tenedores</Text>
+            <Text style={styles.description}>
+                ¿Cómo describirías tu mejor restaurante? Busca y visualiza los mejores restaurantes de una forma sencilla, vota cual te ha gustado más y 
+                comenta cómo ha sido tu experiencia?
+            </Text>
+            <View style={styles.viewBtn}>
+                {/* Ahora el botón utilizará una de las props de withNavigation para redireccionar al Login. 
+                El nombre "Login" es el que se le ha puesto a la ruta del AccountScreeStacks (AccountStacks.js)  */}
+                <Button buttonStyle={styles.btnStyle} containerStyle={styles.btnContainer} title="Ver tu perfil" onPress={() => navigation.navigate("Login")}/>
+            </View>
+        </ScrollView>
+    )
+}
+// Esto es lo que otorga las propiedades de "withNavigation" al componente
+export default withNavigation(UserGuest);
+```
+
+
+
+
