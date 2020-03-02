@@ -186,3 +186,11 @@ const register = async() => {
         }
     }
 ```
+
+## Cerrar sesión de un usuario logueado
+Para cerrar sesión de un usuario loqueado en nuestra app y registrado gracias a Firebase es tan fácil como hacer un botón con el siguiente método:
+
+```javascript
+{/* Botón para cerrar sesión, utilizando Firebase como Back */}
+<Button title="Cerrar sesión" onPress={() => firebase.auth().signOut()}/>
+```
