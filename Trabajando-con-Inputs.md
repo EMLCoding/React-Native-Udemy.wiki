@@ -139,3 +139,50 @@ const styles = StyleSheet.create({
     }
 })
 ```
+
+## Permitir Login con Firebase
+En caso de que el Back de nuestro proyecto sea con Firebase, como es el caso de este proyecto, hay que realizar antes de nada una serie de configuraciones en Firebase para poder hacer un Login desde nuestra App con los datos guardados en Firebase.
+
+1. Abrir nuestro proyecto en Firebase e ir a "Authentication"
+2. Pulsar en "Configura el método de inicio de sesión"
+3. Elegimos el método deseado para hacer Login y pulsando en el icono del lápiz se abrirá un dialog donde hay que habilitar la primera opción.
+
+Lo siguiente que queda es en el código.
+
+En el archivo de RegisterForm.js, que es el utilizado un poco más arriba en esta página, habría que hacer una serie de cambios. 
+
+El primero de todos es hacer el import de Firebase
+```javascript
+import * as firebase from 'firebase'; // Necesario para el envío de datos a Firebase
+``` 
+
+Lo siguiente es cambiar el método "register" ya que ahora tiene que ser asíncrono ya que hay que hacer peticiones a Firebase y quedarse a la espera de la respuesta.
+
+Y lo último a cambiar es que, una vez superadas todas las validaciones necesarias para el registro de un nuevo usuario, hay que utilizar el método necesario de Firebase para crear un nuevo usuario.
+
+```javascript
+const register = async() => {
+
+        // Validaciones de datos
+        if(!email || !password || !repeatPassword) {
+            console.log('Todos los campos son obligatorios')
+        } else {
+            // Validador de email
+            if (!validateEmail(email)) {
+                console.log('El email no es correcto')
+            } else {
+                if (password !== repeatPassword) {
+                    console.log('Las contraseñas no coinciden')
+                } else {
+                    // Lo siguiente es un método de Firebase que permite registrar un usuario. Solo es necesario pasarle el correo y la contraseña
+                    // "await" para quedar a la espera de la respuesta
+                    await firebase.auth().createUserWithEmailAndPassword(email, password).then(() => {
+                        console.log('usuario creado correctamente');
+                    }).catch(() => {
+                        console.log('error al crear la cuenta')
+                    })
+                }
+            }
+        }
+    }
+```
