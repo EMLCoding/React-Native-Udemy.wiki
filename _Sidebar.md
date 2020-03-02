@@ -5,3 +5,4 @@
 * [5.Firebase](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Firebase)
 * [6.Loading](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Componente-de-Loading)
 * [7.Input&Formularios](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Trabajando-con-Inputs)
+* [8.Toast/Popup](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Uso-de-Toast-Dialog)
