@@ -176,6 +176,21 @@ function UserGuest(props) {
 export default withNavigation(UserGuest);
 ```
 
+**Nota: ** hay casos en los que no es necesario importar el "withNavigation". Cuando el componente en el que estamos es uno de los que hace referencia a algún Stack de nuestro navigation, entonces se pueden añadir los "props" sin necesidad de importar el withNavigation.
+
+Por ejemplo en Login.js se hace de esta manera, ya que es uno de los Stack de AccountStacks.
+
+```javascript
+/* import {withNavigation} from 'react-navigation'; No es necesario en este caso*/
+
+// Como este componente es uno de los "principales" de un Stack de navigation, los props de "withNavigation" ya vienen precargados
+export default function Login(props) {
+    const {navigation} = props;
+    ------
+}
+```
+
+
 
 
 
