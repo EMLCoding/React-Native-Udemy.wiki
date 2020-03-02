@@ -10,3 +10,33 @@ Esta funcionalidad se llamada "Keyboard aware scrollview". Para utilizarla hay q
 // Paquete necesario para que el teclado de la pantalla no oculte el campo input en el que se va a escribir
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scrollview'
 ```
+
+## Uso de validaciones
+En el proyecto se ha creado un archivo de validaciones que se van a utilizar en los formularios. Básicamente consiste en una serie de reglas que habrá que definir según las necesidades y que posteriormente será importadas en el componente y en el input deseado.
+
+Se ha creado un archivo Validation.js que tiene, entre otros, esta regla para validar los e-mail:
+
+```javascript
+// Validación para los input de email
+export function validateEmail(email) {
+    const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(String(email).toLocaleLowerCase());
+}
+```
+
+Lo siguiente será importarlo en el componente deseado, por ejemplo RegisterForm.js y utilizarlo como si fuera un método al que hay que pasarle el email(string):
+
+```javascript
+import {validateEmail} from '../../utils/Validation';
+
+// Validador de email
+if (!validateEmail(email)) {
+   console.log('El email no es correcto')
+}
+```
+
+## Crear componente de formulario
+Para crear un formulario lo primero que se ha hecho es importar una serie de elementos que van a facilitar el uso del formulario, propios de react-native-elements: 
+```javascript
+import {Input, Icon, Button} from 'react-native-elements';
+```
