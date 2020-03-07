@@ -14,11 +14,64 @@ En "Identificador de paquete" hay que poner `host.exp.Exponent` y le damos a "Gu
 ### 1.2 - Configuración para Android
 En "hashes de clave" hay que escribir `rRW++LUjmZZ+58EbN5DVhGAnkX4=` y guardar los cambios
 
-## Configuración de Firebase
+## 2 - Configuración de Firebase
 
 Hay que abrir el proyecto en Firebase e ir a "Authentication" y "Métodos de acceso". Aquí hacer click sobre Facebook y Habilitar.
 En "ID de la aplicación" hay que coger el ID que se ha generado en el proyecto de Facebook Developers y en "Secreto de app" coger la clave secreta de la aplicación del proyecto de Facebook Developers.
 
-## Configuración código de la aplicación
+## 3 - Configuración código de la aplicación
 
 Lo primero que hay que hacer en el proyecto de React-Native es instalar el paquete de Facebook. Para ello `yarn add expo-facebook`.
+
+Después se ha creado un archivo Social.js en la carpeta Utils donde van unas configuraciones para poder hacer login con Facebook.
+
+Una vez hecho esto en el archivo LoginFacebook.js se hacen las siguientes importaciones:
+```javascript
+// Importaciones necesarias para hacer el Login con Facebook
+import * as firebase from 'firebase';
+import * as Facebook from 'expo-facebook';
+import {FacebookApi} from '../../utils/Social';
+```
+
+El resto del código sería el siguiente:
+```javascript
+export default function LoginFacebook(props) {
+    const {toastRef, navigation} = props
+    const [isLoading, setIsLoading] = useState(false)
+
+    const login = async () => {
+        setIsLoading(true)
+        // Ayuda a inicializar el SDK de Facebook
+        await Facebook.initializeAsync('CAMBIAR POR EL ID');
+        // type devuelve "success" si el inicio de sesión ha ido bien y "cancel" sino
+        // token devuelve "undefined" si no se ha iniciado sesion y un token si si se ha iniciado sesion
+        const {type, token} = await Facebook.logInWithReadPermissionsAsync(
+            FacebookApi.application_id,
+            {permissions: FacebookApi.permissions}
+        );
+
+        if(type==="success") {
+            // Guardamos el token generado al iniciar sesión
+            const credentials = firebase.auth.FacebookAuthProvider.credential(token);
+            // Y hacemos iniciar sesión con el token generado
+            await firebase.auth().signInWithCredential(credentials).then(() => {
+                navigation.navigate("MyAccount")
+            }).catch(() => {
+                toastRef.current.show("Error al iniciar sesión")
+            })
+        } else if(type==="cancel") {
+            toastRef.current.show("Inicio de sesión cancelado")
+        } else {
+            toastRef.current.show("Error desconocido")
+        }
+        setIsLoading(false)
+    }
+    return(
+        /* Con <> </> no hace falta poner View, es algo genérico */
+        <>
+        <SocialIcon title="Iniciar sesión con Facebook" button type="facebook" onPress={login}/>
+        <Loading isVisible={isLoading} text="Iniciando sesión" />
+        </>
+    )
+}
+```
