@@ -164,6 +164,13 @@ const styles = StyleSheet.create({
 })
 ```
 
+NOTA: Para que los permisos de localización funcionen en Android es necesario añadir el permiso de Location junto al de la Camara en app.json:
+```javascript
+"android": {
+  "permissions": ["CAMERA_ROLL", "LOCATION"]
+}
+```
+
 
 
 
