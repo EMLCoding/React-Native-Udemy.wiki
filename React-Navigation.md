@@ -3,7 +3,15 @@ Para poder hacer la navegación entre las diferentes páginas/pestañas de nuest
 ## Instalaciones necesarias
 Lo primero que hay que realizar es la instalación de los paquetes necesarios, los cuales son:
 
-`yarn add react-navigation`
+`yarn add @react-navigation/native@~5.1.5`
+
+`expo install react-native-gesture-handler@~1.6.0`
+expo install react-native-reanimated@~1.7.0 
+expo install react-native-screens 
+expo install react-native-safe-area-context 
+expo install @react-native-community/masked-view
+
+
 
 `yarn add react-navigation-stack`
 
