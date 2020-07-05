@@ -4,7 +4,7 @@ React-Native es un framework de JavaScript orientado a Componentes. Estos compon
 ## Creación de un componente básico
 Al crear un componente hay una importación que es obligatoria de hacer y otra que será obligatoria en el 99% de los casos:
 
- `import React from 'react`
+ `import React from 'react'`
 
  `import { elementos que se vayan a utilizar} from 'react-native`
 
