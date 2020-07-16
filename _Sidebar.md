@@ -9,7 +9,7 @@
 * [9.Login con Facebook](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Login-con-Facebook)
 * [10.Carga de datos de usuario loqueado desde Firebase](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Carga-de-datos-de-Usuario-loqueado-desde-Firebase)
 * [11.Subida de ficheros a Firebase](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Subida-de-ficheros-a-Firebase)
-* [12.ListItem](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/_new)
+* [12.ListItem](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/ListItem)
 * [13.Modal/Dialog/Popup](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Modal-Dialog-Popup-Overlay)
 * [14.ActionButton](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Action-Button)
 * [15.Alert](https://github.com/Edu-Estudios/React-Native-Udemy/wiki/Alert)
